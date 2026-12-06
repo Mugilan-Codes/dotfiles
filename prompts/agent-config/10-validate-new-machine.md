@@ -101,8 +101,7 @@ Verify:
 - `.agents/skills` and `.claude/skills` remain real directories;
 - approved runtime skill directories are Stow-managed directory symlinks;
 - every tracked skill is recreated directly from Git;
-- every intended static Claude link resolves; `staged-change-reviewer` remains
-  Codex-only;
+- every intended static Claude link resolves to its package;
 - sentinels survive and are absent from the copied Git tree;
 - no fixture `.codex` package/state is created;
 - no Node/npm/network/global metadata/upstream clone is required.

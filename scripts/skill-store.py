@@ -96,6 +96,7 @@ def inventory(target):
 
 def check(target, source_only=False):
     manifest = load()
+    locked_skills = json.loads((PACKAGE / 'skills-lock.json').read_text())['skills']
     actual = {p.name for p in SKILLS.iterdir() if p.is_dir()}
     if actual != set(manifest):
         raise ValueError('manifest and source inventory differ')
@@ -105,6 +106,8 @@ def check(target, source_only=False):
             validate_package(SKILLS / name, name)
             if digest(SKILLS / name) != entry['sha256']:
                 raise ValueError('content drift')
+            if name in locked_skills and locked_skills[name].get('computedHash') != entry['sha256']:
+                raise ValueError('project lock content hash mismatch')
             for field in ('origin', 'revision', 'agents', 'dependencies', 'patches', 'license', 'ownership'):
                 if field not in entry:
                     raise ValueError('missing provenance field: ' + field)

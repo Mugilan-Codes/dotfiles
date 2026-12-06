@@ -42,29 +42,17 @@ fork source.
 
 ## Workflow
 
-1. Identify current ownership and all tracked/runtime/lock/registry references.
-   Stop if the named content is generated, private, or application-managed.
-2. Verify `<UPSTREAM_SOURCE>`, applicable licence, attribution, and source
-   revision when available. Preserve the upstream licence and notices.
-3. Compare the proposed fork with upstream and document the exact local delta,
-   purpose, compatibility implications, and maintenance burden. Never silently
-   fork because files happen to differ.
-4. Keep or place the authoritative fork at
-   `agents/.agents/skills/<SKILL_NAME>`. Preserve supporting relative links and
-   valid matching frontmatter.
-5. Reclassify the name into `LOCAL_FORK_SKILLS` and remove it from all
-   automatic third-party allowlists. A fork must not be installer-owned.
-6. If it was vendored, remove/reconcile only its own project-lock entry; verify
-   lock ownership for every remaining third-party name. Do not blindly rewrite
-   the lock.
-7. Record upstream, revision evidence, licence, reason, and local changes in
-   `agents/THIRD_PARTY.md` and `agents/SKILLS_REGISTRY.md`.
-8. Keep the same skill name only after explicitly checking collision and
-   discovery behavior for Codex and Claude. Create/retain the relative static
-   Claude link only when intended; otherwise record Codex-only classification.
-9. Protect the name from future install/update selections and document manual
-   upstream review as its update method.
-10. Simulate Stow; do not apply it.
+1. Identify the upstream package, exact revision, license and reason for the
+   fork. Review the proposed differences in an isolated copy.
+2. Follow `agents/README.md` for acquiring a new package or updating an
+   existing one. Record the fork's actual origin, upstream revision and local
+   adaptations. Preserve the license and list future manual update steps.
+3. Reconcile manifest ownership (`fork`), the fork allowlist, lock entry if
+   previously vendored, and any former imported or upstream selection.
+   Keep the name in one ownership class. Review the manifest digest and use
+   `record-patch` only for an explained, reviewed local change.
+4. Confirm the registry, third-party record and intended Claude link agree.
+   Run the source check, audit and Stow simulation before any live deployment.
 
 ## Validation
 

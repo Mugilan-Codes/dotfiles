@@ -85,6 +85,11 @@ or hook.
 
 ## Agent instructions and skills
 
+For direct installation, update checks and copy-paste prompts, start with the
+[personal skill and plugin guide](agents/README.md#where-to-add-something).
+Native plugins use their publisher's installer. The dotfiles wrapper is for
+standalone skills you choose to version in Git.
+
 [Agent maintenance](agents/README.md) documents the implemented `list`, `check`,
 `add`, `add-repo`, `import`, `update`, `record-patch` and `deploy` commands.
 The existing Stow/skills structure remains canonical. Personal global

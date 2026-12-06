@@ -28,7 +28,7 @@ No files were moved or deleted. One repository symlink was added:
 `agents/.claude/CLAUDE.md -> ../.codex/AGENTS.md`. No new live symlink was created.
 
 Existing live Stow links expose edits to shell functions/aliases, the Git abort
-alias, skills-maintainer guidance and here-now scripts to subsequent readers.
+alias and skills-maintainer guidance to subsequent readers.
 No live shell was reloaded, and no publishing/export or cleanup helper was run
 against real data. This is not a claim that the whole machine was unchanged.
 
@@ -50,7 +50,7 @@ against real data. This is not a claim that the whole machine was unchanged.
 | DF-12 | Fixed for demonstrated exposure | Nested hidden/internal/secret/VCS filtering, symlink exclusion, `.well-known` preserved, protected atomic state; manifest regression | Filter cannot discover secrets embedded in arbitrary web content; publish only reviewed output |
 | DF-13 | Fixed | Validated remote paths, no-follow parent traversal, exclusive leaf creation, existing-file refusal, failed-download containment | Use a private destination; concurrent hostile directory renames are outside the guarantee; prior successful pages remain on later failure |
 
-Vendor comparison and patch/license/hash provenance are in `VENDOR-PATCHES.md`.
+Current vendor provenance is in `agents/THIRD_PARTY.md`.
 The current upstream Drive exporter still used uncontained path concatenation;
 its publisher's root-state exclusion did not fix nested exposures. Local
 patches were applied instead of importing unrelated upstream features.
@@ -125,8 +125,8 @@ steps and separates configuration restoration from personal data/credentials.
 | `agents/.codex/AGENTS.md` | Actual `$CODEX_HOME/AGENTS.md`; currently `~/.codex/AGENTS.md` | Existing personal instruction source preserved; override file currently absent |
 | `agents/.claude/CLAUDE.md` | `~/.claude/CLAUDE.md` | Tracked relative link to the same source; live deployment pending |
 | Root `AGENTS.md` and `CLAUDE.md -> AGENTS.md` | This repository | Project policy stays separate; no circular/global re-import |
-| `agents/.agents/skills/*` | `~/.agents/skills/*` | Directory symlinks for 27 managed skills |
-| `agents/.claude/skills/*` | `~/.claude/skills/*` | 26 compatibility links; staged-change-reviewer stays Codex-only |
+| `agents/.agents/skills/*` | `~/.agents/skills/*` | Directory symlinks for 21 managed skills |
+| `agents/.claude/skills/*` | `~/.claude/skills/*` | 21 compatibility links |
 | `agents/portable/codex-preferences.toml` | Selective review/merge into Codex config | Not automatically loaded; excludes providers, hooks, trust and account state |
 | External Caveman integration | OpenCode native global rules/plugin and local Codex/Claude integration | Restore through owning installer; existing routing remains unchanged |
 
@@ -139,15 +139,11 @@ Cowork settings are not reconstructed by these local files.
 
 ## Skill inventory and decisions
 
-- Managed: **27**, unchanged inventory (6 local, 3 forks, 18 vendored); hashes,
-  source/revision limitations, agents, dependencies and local patches recorded.
-- Previously untracked siblings: **15 externally owned** (14 Caveman/cavecrew,
-  one REA); sources, observed versions, scope, pinning limits and recovery
-  commands recorded in `agents/external-skills.json`.
-- **6 unresolved**: investigate-first, lean-build, migration, safe-refactor,
-  surgical-patch, verify-and-stop. Contents reviewed; adequate original
-  authorship/license/installer provenance was not established. Preserved,
-  not claimed as personal authored content or silently adopted.
+- Managed: 21 skills (five local, 16 vendored). Codex and Claude share the same selection.
+- Native tools: 14 Caveman/cavecrew entries and one REA skill in the shared
+  runtime directory. Six additional Caveman workflows are preserved in a
+  private backup and supplied by the Claude plugin. The personal installer
+  lock identifies their source and the backup files matched the plugin.
 - Generated Framer project state and application plugin caches stay outside
   the managed inventory. Claude Caveman/Vercel plugins are recorded through
   their owners; Codex application plugins require selective UI restoration.

@@ -16,7 +16,7 @@ session because skill discovery may be session-scoped.
 
 The canonical source is `agents/.agents/skills/<name>`. A Claude-compatible
 tracked link must be relative and resolve to `../../.agents/skills/<name>`.
-`staged-change-reviewer` is intentionally Codex-only. Generated
+Generated
 `framer-project-*` Claude links are runtime-only and must not be added to Git.
 
 ## A new support file is not visible
@@ -61,12 +61,12 @@ command without printing secrets.
 
 Check whether a tracked link was added under `agents/.claude/skills` and
 compare it with `CODEX_ONLY_SKILLS` in `agents/skills.conf`.
-`staged-change-reviewer` must remain Codex-only. Remove or restow a link only
+Remove or restow a link only
 with the corresponding repository or runtime authority.
 
 ## Project-specific setup is missing
 
-Do not classify a missing test command, tracker document, `CONTEXT.md`, or ADR
+Do not classify a missing test command, tracker document, `GLOSSARY.md`, or ADR
 directory as a broken global installation. Follow [REQUIREMENTS.md](REQUIREMENTS.md)
 and run `setup-matt-pocock-skills` only when the application repository wants
 the spec/ticket workflow and the user authorizes its writes.

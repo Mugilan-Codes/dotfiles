@@ -50,36 +50,16 @@ import `framer-project-*` or broad `.codex` state.
 
 ## Workflow
 
-1. Validate `<SKILL_NAME>` against repository naming conventions and confirm
-   it does not collide with any configured, tracked, locked, runtime-generated,
-   or application-managed skill.
-2. Create a focused `SKILL.md` with YAML frontmatter:
-
-   ```yaml
-   ---
-   name: <SKILL_NAME>
-   description: <non-empty trigger-oriented description>
-   ---
-   ```
-
-   The directory and declared name must match exactly.
-3. Add only necessary supporting files. Use relative Markdown links and avoid
-   machine-specific paths or private data.
-4. Add the name to the local ownership list in `agents/skills.conf`; never add
-   it to a third-party allowlist or `skills-lock.json`.
-5. Update `agents/SKILLS_REGISTRY.md` and practical documentation with the
-   local ownership, purpose, targets, dependencies, and edit-locally update
-   method. Update `THIRD_PARTY.md` only if attribution is genuinely relevant.
-6. If Claude-compatible, create this relative tracked link:
-
-   ```text
-   agents/.claude/skills/<SKILL_NAME>
-     -> ../../.agents/skills/<SKILL_NAME>
-   ```
-
-   If intentionally Codex-only, add it to the configured Codex-only inventory
-   and do not create a Claude link. Explain the compatibility decision.
-7. Do not create runtime links directly. Simulate deployment only.
+1. Prepare a complete package in an isolated directory. Match the directory
+   name and frontmatter name, document its purpose, and check collisions.
+2. Follow the **Add a complete local package** section in `agents/README.md`.
+   Use `scripts/agent-skills add` with truthful origin, license and clients.
+   The manager creates the source, manifest entry and intended tracked links.
+3. New entries have manifest ownership `imported`. They are already included
+   by the wrapper. Adding the same name to a legacy ownership array would
+   duplicate it. Review the registry and add usage guidance where needed.
+4. Run `scripts/agent-skills check --source-only` and `scripts/agent-skills audit`.
+   Simulate deployment. Apply live links only when separately authorized.
 
 ## Validation
 

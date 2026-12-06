@@ -1,9 +1,64 @@
 # Personal AI instructions and skills
 
-Stow deploys approved source; applications own credentials, sessions, caches,
-trust, plugins and generated project state. `scripts/agent-skills` is the single
-maintenance entry point. Python 3 and Git are needed for maintenance; Stow for
-deployment. No external skill script runs during import.
+You can follow a publisher's installation instructions yourself. Claude's
+`/plugin`, the Codex plugin CLI and publisher-provided `npx` commands work
+independently of an AI conversation. Select the clients you actually use.
+For native plugins, record the owner and restore command in
+[`external-skills.json`](external-skills.json).
+
+Use `scripts/agent-skills` when you want Git to preserve a complete standalone
+skill and restore that same version through Stow. The wrapper records the
+source revision, files, license and target clients. A normal user-level
+installation can sit beside those Stow links without being tracked. Before
+running an installer against an existing name, use `ls -ld` on its destination:
+writing through a managed link edits the checkout directly.
+
+## Where to add something
+
+| What you are adding | Where it belongs | How to restore it |
+| --- | --- | --- |
+| Your own portable skill | Tracked source | Use `add` below, review the diff and deploy its link |
+| A selected upstream skill | Tracked source at a reviewed commit | Use `add-repo` and later `update`, preserving local patches |
+| An already installed standalone skill | Tracked only after ownership and license review | Use `import` for an eligible real directory |
+| A plugin, integrated CLI or generated skill | Its native installer or application | Record the owner and restore method in `external-skills.json`; keep private generated state local |
+
+Stow links managed child directories individually. Installing another skill
+in your home directory does not add it to Git. For Caveman use its native
+integration. For Ponytail use its Codex marketplace plugin.
+
+## Checking for upgrades
+
+Run the publisher's documented update command for a native plugin. For a
+tracked package, compare its manifest entry with the publisher's latest
+release, then follow **Update one skill and retain local work** below.
+`dotdoctor`, `scripts/agent-skills check` and `audit` validate the local
+installation. Upstream release checks are manual. There is no scheduled
+notifier or universal upgrade alias in this checkout.
+
+## Optional copy-paste prompts
+
+**Install for my personal Mac**
+
+> Add <official URL> for <Codex, Claude, or both> on my personal Mac. If it is
+> a standalone skill I want to keep in Git, use the dotfiles wrapper and
+> deploy its reviewed links. If it is a native plugin or integrated CLI,
+> follow the publisher's instructions for those clients only and record its
+> restore command. Verify where it was installed.
+
+**Check for updates**, for example once a month
+
+> Use maintenance prompt 13 to compare my personal Mac's tracked skills and
+> recorded plugins with their official releases. Group the results by
+> installer and flag new hooks, dependencies, large assets and renamed plugin
+> IDs. Report the installed and available versions. Check only.
+
+**Apply selected updates**
+
+> Apply the updates I selected from that report. Use the recorded owner for
+> each package, preserve local patches, and verify the resulting version and
+> client registration. Show me the Git changes before a commit.
+
+[Maintenance prompt 13](../prompts/agent-config/13-full-dotfiles-audit-and-refresh.md)
 
 ## Workflows
 
@@ -26,8 +81,7 @@ for choosing the surface, scope and permissions.
 
 No `~/.AGENTS.md` convention is invented. Global preferences and repository
 rules are separate, so they are not duplicated through imports. Claude's
-compatibility links expose the intended subset of skills; `staged-change-reviewer`
-remains Codex-only. See `portable/README.md` for version/docs evidence and settings.
+compatibility links expose all 21 managed skills. See `portable/README.md` for version/docs evidence and settings.
 
 ## Check and list
 
@@ -180,10 +234,10 @@ Classification and recovery:
 
 | Count | Ownership | Recovery |
 | --- | --- | --- |
-| 27 | Existing managed inventory: 6 local, 3 forks, 18 vendors | Commit source/metadata, deploy Stow links |
+| 21 | Managed inventory: 5 local and 16 vendors | Commit source/metadata, deploy Stow links |
 | 14 | Caveman/cavecrew family | Caveman CLI/plugin; see `external-skills.json` |
 | 1 | `reverse-engineer-anything` | REA installer; pinned dry-run recovery command recorded |
-| 6 | Formerly unmanaged skills in private backup | See [skill reconciliation and recovery](prompts/guides/skill-reconciliation.md) |
+| 6 | Caveman workflow skills in private backup | See [skill reconciliation and recovery](prompts/guides/skill-reconciliation.md) |
 | Separate | Generated Framer project skill | Private runtime state; never vendor automatically |
 
 `external-skills.json` records owners, sources, observed versions, pinning

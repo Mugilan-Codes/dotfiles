@@ -27,17 +27,16 @@ imported_names="$(python3 -B -c 'import json,sys; print(" ".join(k for k,v in js
 read -r -a imported_skills <<< "$imported_names"
 read -r -a target_agents <<< "$SKILLS_TARGET_AGENTS"
 read -r -a matt_skills <<< "$MATT_SKILLS"
-read -r -a here_now_skills <<< "$HERE_NOW_SKILLS"
 read -r -a taste_skills <<< "$TASTE_SKILLS"
 read -r -a local_skills <<< "$LOCAL_SKILLS"
 read -r -a local_fork_skills <<< "$LOCAL_FORK_SKILLS"
 read -r -a codex_only_skills <<< "$CODEX_ONLY_SKILLS"
 read -r -a expected_executables <<< "$EXPECTED_EXECUTABLES"
 
-third_party_skills=("${matt_skills[@]}" "${here_now_skills[@]}" "${taste_skills[@]}")
+third_party_skills=("${matt_skills[@]}" "${taste_skills[@]}")
 tracked_skills=(
   "${local_skills[@]}"
-  "${local_fork_skills[@]}"
+  ${local_fork_skills[@]+"${local_fork_skills[@]}"}
   "${third_party_skills[@]}"
 )
 
@@ -66,7 +65,7 @@ contains_name() {
 }
 
 is_codex_only() {
-  contains_name "$1" "${codex_only_skills[@]}" && return 0
+  contains_name "$1" ${codex_only_skills[@]+"${codex_only_skills[@]}"} && return 0
   python3 -B -c 'import json,sys; e=json.load(open(sys.argv[1])).get(sys.argv[2],{}); sys.exit(0 if e and "claude-code" not in e["agents"] else 1)' "$repo_root/agents/skills-manifest.json" "$1"
 }
 
@@ -74,10 +73,6 @@ source_for_skill() {
   local skill="$1"
   if contains_name "$skill" "${matt_skills[@]}"; then
     printf '%s\n' "$MATT_SOURCE"
-    return 0
-  fi
-  if contains_name "$skill" "${here_now_skills[@]}"; then
-    printf '%s\n' "$HERE_NOW_SOURCE"
     return 0
   fi
   if contains_name "$skill" "${taste_skills[@]}"; then
@@ -108,19 +103,6 @@ strip_quotes() {
   value="${value#\'}"
   value="${value%\'}"
   printf '%s\n' "$value"
-}
-
-tree_hash() {
-  local directory="$1"
-  (
-    cd "$directory" || exit 1
-    find . -type f -print |
-      LC_ALL=C sort -f |
-      while IFS= read -r file; do
-        printf '%s' "${file#./}"
-        command cat "$file"
-      done
-  ) | shasum -a 256 | awk '{ print $1 }'
 }
 
 lock_field_for() {
@@ -187,8 +169,8 @@ validate_config() {
     failures=$((failures + 1))
   fi
 
-  for name in "${codex_only_skills[@]}"; do
-    contains_name "$name" "${local_skills[@]}" "${local_fork_skills[@]}" || {
+  for name in ${codex_only_skills[@]+"${codex_only_skills[@]}"}; do
+    contains_name "$name" "${local_skills[@]}" ${local_fork_skills[@]+"${local_fork_skills[@]}"} || {
       echo "invalid: Codex-only skill is not locally owned: $name"
       failures=$((failures + 1))
     }
@@ -310,7 +292,7 @@ validate_skills() {
 validate_executables() {
   local failures=0
   local relative
-  for relative in "${expected_executables[@]}"; do
+  for relative in ${expected_executables[@]+"${expected_executables[@]}"}; do
     if [[ ! -f "$package_root/$relative" || ! -x "$package_root/$relative" ]]; then
       echo "invalid: expected executable mode is missing: $package_root/$relative"
       failures=$((failures + 1))
@@ -415,8 +397,6 @@ validate_project_lock() {
   local name
   local expected_source
   local recorded_source
-  local expected_hash
-  local recorded_hash
 
   [[ -f "$project_lock" ]] || {
     echo "invalid: missing project lock: $project_lock"
@@ -444,12 +424,6 @@ validate_project_lock() {
       echo "invalid: lock source mismatch for $name: $recorded_source"
       failures=$((failures + 1))
     fi
-    expected_hash="$(tree_hash "$tracked_root/$name")"
-    recorded_hash="$(lock_field_for "$name" computedHash)"
-    if [[ "$recorded_hash" != "$expected_hash" ]]; then
-      echo "invalid: lock content hash mismatch for $name"
-      failures=$((failures + 1))
-    fi
   done
   return "$failures"
 }
@@ -459,18 +433,12 @@ validate_licenses() {
   local license
   for license in \
     "$package_root/licenses/mattpocock-skills-LICENSE.txt" \
-    "$package_root/licenses/loopy-LICENSE.txt" \
     "$package_root/licenses/leonxlnx-taste-skill-LICENSE.txt"; do
     if [[ ! -s "$license" ]]; then
       echo "invalid: missing license record: $license"
       failures=$((failures + 1))
     fi
   done
-  grep -q 'lacks a top-level' "$third_party_file" &&
-    grep -q 'license file' "$third_party_file" || {
-    echo "invalid: here-now license caveat is missing from THIRD_PARTY.md"
-    failures=$((failures + 1))
-  }
   return "$failures"
 }
 
@@ -623,10 +591,6 @@ run_audit() {
     echo "invalid: verified Matt revision is not recorded"
     failures=$((failures + 1))
   }
-  grep -q "$HERE_NOW_UPSTREAM_HEAD" "$third_party_file" || {
-    echo "invalid: verified here-now revision is not recorded"
-    failures=$((failures + 1))
-  }
   grep -q "$TASTE_UPSTREAM_HEAD" "$third_party_file" || {
     echo "invalid: verified Taste revision is not recorded"
     failures=$((failures + 1))
@@ -637,9 +601,6 @@ run_audit() {
     validate_runtime || failures=$((failures + 1))
   else
     echo "runtime cutover is pending; repository validation remains read-only"
-    if [[ -e "$codex_runtime/staged-change-reviewer" ]]; then
-      echo "expected pre-cutover duplicate: $codex_runtime/staged-change-reviewer"
-    fi
   fi
   echo
   if [[ "$failures" -eq 0 ]]; then
@@ -681,15 +642,12 @@ run_pre_install() {
   echo
   echo "Matt source: $MATT_SOURCE"
   printf 'Matt selection: %s\n' "${matt_skills[*]}"
-  echo "here-now source: $HERE_NOW_SOURCE"
-  printf 'here-now selection: %s\n' "${here_now_skills[*]}"
   echo "Taste source: $TASTE_SOURCE"
   printf 'Taste selection: %s\n' "${taste_skills[*]}"
   echo
   echo "Use only from the package directory:"
   echo "  cd \"$package_root\""
   echo "  npx --yes $SKILLS_CLI_SPEC add $MATT_SOURCE --skill ${matt_skills[*]} --agent ${target_agents[*]} --yes"
-  echo "  npx --yes $SKILLS_CLI_SPEC add $HERE_NOW_SOURCE --skill ${here_now_skills[*]} --agent ${target_agents[*]} --yes"
   echo "  npx --yes $SKILLS_CLI_SPEC add $TASTE_SOURCE --skill ${taste_skills[*]} --agent ${target_agents[*]} --yes"
 
   if [[ "$failures" -eq 0 ]]; then

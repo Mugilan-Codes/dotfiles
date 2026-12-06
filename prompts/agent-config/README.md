@@ -17,7 +17,6 @@ Git.
 | Audit agent configuration | [01](01-audit-agent-configuration.md) | Establish or recheck tracked/runtime health | No | No | No | Repository access; runtime metadata if deployed |
 | Add selected third-party skills | [02](02-install-third-party-skills.md) | Vendor explicitly selected upstream skills | Yes | Yes | No | Installer authority; clean or acknowledged worktree |
 | Update Matt Pocock skills | [03](03-update-matt-pocock-skills.md) | Refresh the configured Matt allowlist | Yes | Yes | No | Installer authority; reviewed backup/preflight |
-| Update `here-now` | [04](04-update-here-now.md) | Refresh the approved `here-now` skill | Yes | Yes | No | Installer authority; reviewed backup/preflight |
 | Add a local skill | [05](05-add-local-skill.md) | Track a user-authored skill | Yes | No | No | Skill name and purpose |
 | Fork a third-party skill | [06](06-fork-third-party-skill.md) | Make a reviewed local fork authoritative | Yes | No | No | Upstream, reason, and licence/provenance evidence |
 | Remove a skill safely | [07](07-remove-skill-safely.md) | Remove one tracked skill and references | Yes | No | No | Skill name, reason, recovery path |
@@ -36,7 +35,4 @@ Quick choices:
 - Recover an interrupted or failed update: prompt 12.
 - Stage and commit reviewed work: prompt 11.
 
-Never use global skill installation, run the installer outside
-`dotfiles/agents`, track generated Framer state, or broadly track `.codex`.
-Only prompts 02–04 and 13 may run `npx skills@latest`; only prompt 11 routinely
-authorizes staging and one commit. No prompt authorizes an automatic push.
+The [agent maintenance guide](../../agents/README.md) defines the current acquisition and update routes. Prompt 01 is read-only. Prompt 13 refreshes only explicitly authorized selections.

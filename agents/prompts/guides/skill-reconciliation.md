@@ -1,6 +1,6 @@
 # Skill reconciliation and recovery
 
-Observed 2026-11-26. The [manifest](../../skills-manifest.json) contains 27
+Observed 2026-11-26. At that time the [manifest](../../skills-manifest.json) contained 27
 managed skills (6 local, 3 forks, 18 vendors). The observed personal
 `~/.agents/skills` tree exposed all 27 as matching directory links, alongside
 15 [externally owned skills](../../external-skills.json), six unmanaged
@@ -10,15 +10,13 @@ appeared in the default `~/.codex/skills` directory. App/system/plugin
 skills use their owning lifecycle. The [skills guide](../../SKILLS_GUIDE.md)
 describes the reviewed repository inventory.
 
-## Six unmanaged skills
+## Six workflows traced to Caveman
 
-Each was a real directory under `~/.agents/skills` with matching `SKILL.md`
-frontmatter and an `agents/openai.yaml` containing interface labels and a
-default prompt. No license, attribution, revision or maintenance owner was
-visible in the package metadata. No same-name copy was present in the scoped
-Claude or Codex-specific skills directories. The repository's existing
-external inventory also lists them as unmanaged. These observations do not
-establish provenance or grant redistribution rights.
+On 2026-12-06 the personal Mac's user-level installer lock attributed all six
+names to JuliusBrussee/caveman. The file names and bytes of each private
+backup matched its counterpart in the installed Claude Caveman plugin.
+Keep the backups in place. The following workflows cover the same tasks
+when using the repository's own skills and prompts.
 
 | Skill | Recommended disposition | Rationale |
 | --- | --- | --- |
@@ -36,8 +34,7 @@ The new templates are original. No unmanaged package is imported or required.
 - `bug-triage` covers routine reproducible failures; `diagnosing-bugs`
   establishes a feedback loop for ambiguous, flaky or slow behavior.
 - `code-review` uses a fixed base, project standards and a spec. The portable
-  `staged-diff-review` only reads the index; `staged-change-reviewer` is an
-  interface-specific Codex alternative. Select one reviewer for the scope.
+  `staged-diff-review` reads only the index and can summarize changes.
 - `codebase-design` examines a module seam, `domain-modeling` owns domain
   terminology and ADRs, and `improve-codebase-architecture` surveys broader
   structural opportunities. The architecture prompt owns a bounded design.
@@ -47,8 +44,7 @@ The new templates are original. No unmanaged package is imported or required.
   the technical handover serves a person and the resume prompt consumes
   previously recorded evidence.
 - `grilling` is a requirements interview; `grill-with-docs` also captures
-  vocabulary and decisions. Framer and its code-component specialization
-  have distinct entry points. Keep both pairs available.
+  vocabulary and decisions. Keep both planning skills available.
 
 ## Applied changes and recovery
 

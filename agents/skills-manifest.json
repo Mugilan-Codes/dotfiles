@@ -21,12 +21,11 @@
       "git"
     ],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "31d149a480eaa68c11e32f5ee77f0fd0b98a906834d531d881d502352edd0b8e"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "e32ce26a240e92feab8e5fd84df0f8f332a56edeba3b501cc7118ecf63d127bc"
   },
   "codebase-design": {
     "agents": [
@@ -35,12 +34,11 @@
     ],
     "dependencies": [],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "6d9d51d8caa01633fd00cf87089c5618c982321f942ac69f62565dc001c6b22f"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "aa11a96c08451f4ff86052d5da94004a8c97bb4ea41b2ac8a4300c189f66c89c"
   },
   "design-taste-frontend": {
     "agents": [
@@ -48,15 +46,15 @@
       "claude-code"
     ],
     "dependencies": [
-      "Project-selected frontend runtime only when implementing; no global package required"
+      "Node.js 22+",
+      "Chrome, Edge or Chromium for browser verification; ffmpeg optional"
     ],
-    "license": "agents/licenses/leonxlnx-taste-skill-LICENSE.txt",
-    "observed_upstream_revision": "e988add20dab0fa97d7a76781c48961c8184288e",
-    "origin": "https://github.com/Leonxlnx/taste-skill",
+    "license": "agents/licenses/leonxlnx-taste-skill-LICENSE.txt; retain bundled asset credits",
+    "origin": "https://github.com/Leonxlnx/taste-skill#skills/taste-skill",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "6d838b246d0e35d0b53f4f23f98ba7a1dd561937e64f7d0c7553b0928e376c3e"
+    "revision": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
+    "sha256": "acda6bf83f200405aa200eb245448fdc11cfce43d97bc2d9b8bf13a27f362d95"
   },
   "diagnosing-bugs": {
     "agents": [
@@ -67,12 +65,11 @@
       "git"
     ],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "fd6c99466b7ba43be624e6e66ed6d7af2796ded7218f24c83820823977819e22"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "ede7254edbd22fcab97a0941511f7d440d8f9a249348fea97c50987ad5501674"
   },
   "domain-modeling": {
     "agents": [
@@ -81,12 +78,11 @@
     ],
     "dependencies": [],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "363cb0f53b0b431e7c00086ad1f823500b7e1b70b5616ee969c979f0934e9e6e"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "5eee729e76933b1d8c6d6fcab9a9fd5f9a78b7187c5e29adb7787a0ce38f03a4"
   },
   "dsa-solution-review": {
     "agents": [
@@ -101,47 +97,6 @@
     "revision": null,
     "sha256": "3d206fd48f229f421c43e5341d72a415692e850e71b59070e50266b507b9e2b4"
   },
-  "framer": {
-    "agents": [
-      "codex",
-      "claude-code"
-    ],
-    "dependencies": [
-      "Node.js/npm (npx)",
-      "Framer agent CLI and authorized account; setup separate"
-    ],
-    "license": "See THIRD_PARTY.md and agents/licenses",
-    "origin": "Framer agent-generated local fork; original URL/revision/license unknown; THIRD_PARTY.md",
-    "ownership": "fork",
-    "patches": [
-      {
-        "evidence": "agents/THIRD_PARTY.md",
-        "note": "Existing scoped integration changes"
-      }
-    ],
-    "revision": null,
-    "sha256": "f30998ebd121110b6eaac0bfcfb89bf369fb7fa02a87e136d3d39e549fc8f8d7"
-  },
-  "framer-code-components": {
-    "agents": [
-      "codex",
-      "claude-code"
-    ],
-    "dependencies": [
-      "Framer project/runtime when editing components"
-    ],
-    "license": "See THIRD_PARTY.md and agents/licenses",
-    "origin": "Framer agent-generated local fork; original URL/revision/license unknown; THIRD_PARTY.md",
-    "ownership": "fork",
-    "patches": [
-      {
-        "evidence": "agents/THIRD_PARTY.md",
-        "note": "Existing scoped integration changes"
-      }
-    ],
-    "revision": null,
-    "sha256": "c47d63aed3153def5ea544d52a9ed2799265b0b5d0a4188275be5c1568df3b0a"
-  },
   "grill-with-docs": {
     "agents": [
       "codex",
@@ -152,12 +107,11 @@
       "skill: domain-modeling"
     ],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "9c460cbd94fd3c63cdef967dbdb6e66ca687103cdc380cd37834e4d10b738f78"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "35e62aa423aaeab6a414bcac273f56dfb17802ef2334b41b6a3b00f28196c8cf"
   },
   "grilling": {
     "agents": [
@@ -166,12 +120,11 @@
     ],
     "dependencies": [],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "368d3dd7251247c69f3656d93dc83c8f1577792eacac2111f1e7981db2ece49b"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "d6b584d4998a7590aca198ba97076fc2a196743625c522c67b5155fff64e4173"
   },
   "handoff": {
     "agents": [
@@ -180,45 +133,11 @@
     ],
     "dependencies": [],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "ad03e8d4ea3cbbff66420eb7ba3cc375b5cbe1821a2449b53e863256cf5b5cde"
-  },
-  "here-now": {
-    "agents": [
-      "codex",
-      "claude-code"
-    ],
-    "dependencies": [
-      "python3",
-      "curl",
-      "jq",
-      "file",
-      "shasum"
-    ],
-    "license": "Upstream claims MIT but lacks top-level license file; see THIRD_PARTY.md",
-    "observed_upstream_revision": "c9fad058b8f1258061a2ff8766e257a384ae97ed",
-    "origin": "https://github.com/heredotnow/skill",
-    "ownership": "vendor",
-    "patches": [
-      {
-        "evidence": "docs/VENDOR-PATCHES.md",
-        "note": "DF-12/DF-13 reviewed manifest exclusions, no-follow exclusive export, protected state and zero-upload loop"
-      },
-      {
-        "evidence": "docs/VENDOR-PATCHES.md",
-        "note": "Reviewed DF-12/DF-13 implementation and hidden-file allowlist; regression fixtures cover nested exclusions and exclusive contained exports"
-      },
-      {
-        "evidence": "docs/VENDOR-PATCHES.md",
-        "note": "Allow normal user-selected relative export roots while preserving strict server-path validation and no-follow traversal"
-      }
-    ],
-    "revision": null,
-    "sha256": "fd9e0a0e895129ba85f2dc164bc5909ae4743189f9ca796708c7528cf66b51dd"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "81d73eb4ca50100609ff091154ff1e5916dc7c5b8a4b63d4c26b19d57a121f28"
   },
   "improve-codebase-architecture": {
     "agents": [
@@ -232,32 +151,11 @@
       "skill: grilling"
     ],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "66e8a50c83c3c724fcfe0769701b665c56cec220cc4f49cc1aee8bdfc07de94a"
-  },
-  "loopy": {
-    "agents": [
-      "codex",
-      "claude-code"
-    ],
-    "dependencies": [
-      "Host agent tools relevant to the selected workflow; no fixed installer"
-    ],
-    "license": "See THIRD_PARTY.md and agents/licenses",
-    "origin": "https://github.com/Forward-Future/loopy",
-    "ownership": "fork",
-    "patches": [
-      {
-        "evidence": "agents/THIRD_PARTY.md",
-        "note": "Existing intentional local fork; base revision unproven"
-      }
-    ],
-    "revision": null,
-    "sha256": "f22d8ce0bc7079e5c411e149d7bfa6fc1ca8d988f31d3d4c411dce97bd649ef9"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "bca6ea129419dc2c27afb72d290ed392517d84c6820cb6667367725f81d68111"
   },
   "prototype": {
     "agents": [
@@ -266,12 +164,11 @@
     ],
     "dependencies": [],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "faba901c53a6ca245174c4ba5db3929d14253232b3050fdbd46539720adf1ab8"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "6fb6d4b54908e7845ffd9915638d17f72e930625844e7b9ef63e23ac4a3b67fb"
   },
   "repo-onboarding": {
     "agents": [
@@ -297,12 +194,11 @@
       "Web/document lookup tools provided by the host agent"
     ],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "bd3e2c6826671d82c86ed0da3dac3370ebcf63b0fe847f91bb444e1fb7dac21b"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "5d85b64ecceed6b3f6d5996dc8af07180be8d1ff11ef3d26eda2acff078fbd39"
   },
   "setup-matt-pocock-skills": {
     "agents": [
@@ -313,12 +209,11 @@
       "git"
     ],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "74e894a3509e2676d4cdb771c8eace087092430635e845e02a9cc2f757c552a4"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "0a512749f24036f31513ca494bb39d33582dabcbb76d9fcd79ec7c6e596c744a"
   },
   "skills-maintainer": {
     "agents": [
@@ -341,24 +236,14 @@
       {
         "evidence": "agents/README.md",
         "note": "Document authorized lifecycle, provenance review and external-owner boundaries; retain Stow topology and legacy installer safeguards"
+      },
+      {
+        "evidence": "Reviewed personal Mac cleanup, 2026-12-06",
+        "note": "Use manifest patch records for retained skills."
       }
     ],
     "revision": null,
-    "sha256": "6116a28929dff4511e401cab5df183fd9d0d66276035c9c81913cc22de84ab21"
-  },
-  "staged-change-reviewer": {
-    "agents": [
-      "codex"
-    ],
-    "dependencies": [
-      "git"
-    ],
-    "license": "Repository local content; no third-party license claimed",
-    "origin": "Existing dotfiles local skill; see SKILLS_REGISTRY.md",
-    "ownership": "local",
-    "patches": [],
-    "revision": null,
-    "sha256": "58881615cfa516fce7d597f924d104f08624946a9e177edf5b72a8390ec83b35"
+    "sha256": "f24e5be041b10b6d4d828cade1ad1bb04fde118a98e304335b5110e502f8621e"
   },
   "staged-diff-review": {
     "agents": [
@@ -371,9 +256,14 @@
     "license": "Repository local content; no third-party license claimed",
     "origin": "Existing dotfiles local skill; see SKILLS_REGISTRY.md",
     "ownership": "local",
-    "patches": [],
+    "patches": [
+      {
+        "evidence": "Reviewed personal Mac cleanup, 2026-12-06",
+        "note": "Merged staged-only change summary, rationale and targeted verification with findings-first review."
+      }
+    ],
     "revision": null,
-    "sha256": "89d0a9739ac7307105f36c7bb3bb8b63e8530e0233bba7e2705628ae4b39dd1a"
+    "sha256": "d8eab8d14e060bdd16300711121eb6015b70b3eb323c721bab104aee752bcb40"
   },
   "tdd": {
     "agents": [
@@ -382,12 +272,11 @@
     ],
     "dependencies": [],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "81eca2a5b53a63f481c0849be7a663a8cd43d5cf53f32b644ec0a2f50cf91aa2"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "daf55026f456af104a72fa43247f7bcec89e5127316dc5b1b8d675d6a9d8ce94"
   },
   "teach": {
     "agents": [
@@ -396,12 +285,11 @@
     ],
     "dependencies": [],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "68999bb1a241384b2f921f3321d779b7d05eb6089077b70d88cee2aee3d75ccc"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "81c196426808c270a9d4688be291405c038bba11f020b9fe10098ad0f1d8c132"
   },
   "to-spec": {
     "agents": [
@@ -410,12 +298,11 @@
     ],
     "dependencies": [],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [],
-    "revision": null,
-    "sha256": "0f544cd0c099c06f0dd0b7b9ee98b4237218e7e95fd3d3c02e791efbaf74bacb"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "3fa1a0695d4ea242fae9e569e4d22aa1788623197abb33bfadafae7315789bbf"
   },
   "to-tickets": {
     "agents": [
@@ -426,30 +313,15 @@
       "Project-selected issue tracker CLI/connector or local Markdown; see SKILL.md"
     ],
     "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
     "origin": "https://github.com/mattpocock/skills",
     "ownership": "vendor",
     "patches": [
       {
-        "evidence": "agents/THIRD_PARTY.md",
-        "note": "Existing local Codex handoff adaptation"
+        "evidence": "https://github.com/mattpocock/skills",
+        "note": "Retained the one-ticket-per-session Codex handoff, TDD and review before any separately authorized commit."
       }
     ],
-    "revision": null,
-    "sha256": "87a0d279f6e59f7ba5ab6679b3adeb555d177a1f5a25c1a3813cb416de781807"
-  },
-  "writing-great-skills": {
-    "agents": [
-      "codex",
-      "claude-code"
-    ],
-    "dependencies": [],
-    "license": "agents/licenses/mattpocock-skills-LICENSE.txt",
-    "observed_upstream_revision": "2ab958093e83e0ec752e6c1c5932da465bf23e0c",
-    "origin": "https://github.com/mattpocock/skills",
-    "ownership": "vendor",
-    "patches": [],
-    "revision": null,
-    "sha256": "4deb21855fb4deeeb1b8217b041faff003fd0c915d24a22f636851c520bc9c5c"
+    "revision": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "sha256": "d9de472d49b5549746185930917418fdfdba6e951df07ce56cf973887c5527d5"
   }
 }

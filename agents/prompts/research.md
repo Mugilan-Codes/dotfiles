@@ -51,5 +51,3 @@ Draft a recurring task for [PURPOSE] with [CADENCE_TIME_ZONE_AND_START] and [PER
 
 Return the exact schedule and copy-ready automation prompt. Keep activation and external delivery outside scope unless separately authorized. Make repeated runs safe and avoid duplicate alerts.
 ```
-
-For portable agent loops with a reusable trigger and proof, see [loopy](../.agents/skills/loopy/SKILL.md).

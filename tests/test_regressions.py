@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Offline regression tests. All writes and subprocess effects use temporary fixtures."""
-import hashlib
 import importlib.util
 import json
 import os
@@ -20,7 +19,6 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 FUNCTIONS = ROOT / 'zsh/.oh-my-zsh/custom/functions.zsh'
-VENDOR = ROOT / 'agents/.agents/skills/here-now/scripts'
 
 
 def module(name, path):
@@ -30,7 +28,6 @@ def module(name, path):
     return value
 
 
-safe = module('safe_files', VENDOR / 'safe-files.py')
 deployment = module('deployment', ROOT / 'scripts/deploy.py')
 
 
@@ -161,60 +158,6 @@ class ShellTests(Fixture):
         p = self.run_command(['/bin/sh', '-c', alias], ok=False)
         self.assertEqual(p.returncode, 37)
         self.run_command([str(ROOT / 'scripts/git-ssh-identity'), str(self.base / 'missing'), 'never-contact.invalid'], ok=False)
-
-
-class VendorTests(Fixture):
-    def test_nested_manifest_and_well_known(self):
-        site = self.base / 'site'
-        for rel in ('index.html', '.well-known/assetlinks.json', 'nested/.well-known/security.txt', '.env', 'nested/.env.local', '.git/config', 'nested/.git/config', '.herenow/state.json', 'nested/.herenow/state.json', '.ssh/id_ed25519', 'key.pem', '.codex/config.toml'):
-            p = site / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_text('FAKE')
-        (site / 'escape').symlink_to(self.home)
-        (site / 'link.html').symlink_to(site / 'index.html')
-        manifest = safe.manifest(str(site))
-        self.assertEqual({f['path'] for f in manifest['files']}, {'index.html', '.well-known/assetlinks.json', 'nested/.well-known/security.txt'})
-        with self.assertRaises(ValueError):
-            safe.manifest(site / '.env')
-
-    def test_export_containment_and_existing_files(self):
-        dest = self.base / 'export'
-        def export(path, dry=False):
-            with patch.dict(os.environ, self.env, clear=True):
-                return safe.export_page({'files':[{'path':path}]}, '', str(dest), 'https://example.invalid/files', dry, [])
-        self.executable('curl', 'printf fixture\n')
-        for path in ('../escape', '/absolute', 'a/../../escape', 'a//b', 'a/./b', 'a\\b', 'x\ny'):
-            with self.assertRaises(ValueError): export(path)
-        self.assertFalse(dest.exists())
-        export('dir/file', dry=True)
-        self.assertFalse(dest.exists())
-        export('dir/file')
-        self.assertEqual((dest / 'dir/file').read_text(), 'fixture')
-        with self.assertRaises(FileExistsError): export('dir/file')
-        (dest / 'parent').symlink_to(self.home)
-        with self.assertRaises(OSError): export('parent/escaped')
-        (dest / 'leaf').symlink_to(self.home / 'escaped')
-        with self.assertRaises(FileExistsError): export('leaf')
-        self.assertFalse((self.home / 'escaped').exists())
-        self.executable('curl', 'printf partial; exit 22\n')
-        with self.assertRaises(subprocess.CalledProcessError): export('failed')
-        self.assertFalse((dest / 'failed').exists())
-
-    def test_scripts_use_guarded_manifest_and_export(self):
-        # Full script wiring, with fake credentials and curl. No actual network.
-        self.env['HERENOW_API_KEY']='TEST_PLACEHOLDER'
-        self.env['TEST_BODY']=str(self.base / 'manifest.json')
-        self.executable('curl', '''case "$*" in
- *'/publish'*) while [ "$#" -gt 0 ]; do if [ "$1" = -d ]; then printf '%s' "$2" > "$TEST_BODY"; break; fi; shift; done; printf '%s' '{"error":"fixture stop"}'; exit 0 ;;
- *) out=''; while [ "$#" -gt 0 ]; do if [ "$1" = -o ]; then out=$2; shift; fi; shift; done
-    printf '%s' '{"files":[{"path":"../escape"}],"nextCursor":null}' > "$out"; printf 200 ;;
-esac
-''')
-        site = self.base / 'site'; site.mkdir(); (site / '.env').write_text('fake'); (site / 'index.html').write_text('fixture')
-        p = self.run_command(['/bin/bash', str(VENDOR / 'publish.sh'), str(site)], ok=False)
-        self.assertNotIn('TEST_PLACEHOLDER', p.stdout + p.stderr)
-        body = json.loads((self.base / 'manifest.json').read_text())
-        self.assertEqual([f['path'] for f in body['files']], ['index.html'])
-        self.run_command(['/bin/bash', str(VENDOR / 'drive.sh'), 'export', 'drv_fixture', '', '--to', str(self.base / 'export')], ok=False)
-        self.assertFalse((self.base / 'escape').exists())
 
 
 class DeploymentTests(Fixture):
@@ -557,6 +500,14 @@ class SkillTests(Fixture):
         del data['fixture-skill']['license']
         (self.repo / 'agents/skills-manifest.json').write_text(json.dumps(data))
         self.cli_run('check', '--source-only', ok=False)
+
+    def test_source_check_rejects_vendor_lock_hash_drift(self):
+        lock = self.repo / 'agents/skills-lock.json'
+        data = json.loads(lock.read_text())
+        data['skills']['design-taste-frontend']['computedHash'] = '0' * 64
+        lock.write_text(json.dumps(data))
+        result = self.cli_run('check', '--source-only', ok=False)
+        self.assertIn('project lock content hash mismatch', result.stderr)
 
     def test_update_requires_patch_review_and_secret_rejection(self):
         self.add()

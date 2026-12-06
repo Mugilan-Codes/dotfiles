@@ -10,14 +10,13 @@ permanent.
 | --- | --- | --- | --- | --- |
 | Git | Repository and review skills | SATISFIED (2.55.0) | `git --version` | `brew install git` |
 | GNU Stow | Runtime deployment | SATISFIED (2.4.1) | `stow --version` | `brew install stow` |
-| Node/npm/npx | Skill installer and Framer | SATISFIED (Node 26.5.1/npm 11.17.0) | `node --version; npm --version; npx --version` | Install through the preferred Node manager |
+| Node/npm/npx | Optional native installers | SATISFIED (Node 26.5.1/npm 11.17.0) | `node --version; npm --version; npx --version` | Install through the preferred Node manager |
 | GitHub CLI | GitHub tracker workflows | SATISFIED (2.97.0) | `gh --version; gh auth status` | `brew install gh`, then interactive login |
 | GitLab CLI | GitLab tracker workflows only | MISSING / OPTIONAL | `command -v glab` | `brew install glab`, then interactive login |
-| curl/file/jq | `here-now` scripts | SATISFIED | `command -v curl file jq` | Install the missing binary with the OS package manager |
 | Bash/Zsh | Validators and shell package | SATISFIED | `bash --version; zsh --version` | OS/package-manager specific |
 
 `npx skills@latest` needs network access and resolves a mutable CLI version.
-It is needed only during an explicitly authorized third-party add/update. The
+Only the legacy project-scoped installer uses it. The
 last audited resolution was 1.5.21; committed skill contents are the
 reproducible artifact. Never run `skills update --help` on live state.
 
@@ -25,11 +24,8 @@ reproducible artifact. Never run `skills update --help` on live state.
 
 | Requirement | Used by | State | Verify / action |
 | --- | --- | --- | --- |
-| here.now account key | Permanent publishing/account operations | OPTIONAL, not set | `test -n "${HERENOW_API_KEY:-}"` or inspect `~/.herenow/credentials` without printing it; follow the skill’s interactive authorization flow |
-| here.now Drive token | Scoped Drive sharing | OPTIONAL, not set | `test -n "${HERENOW_DRIVE_TOKEN:-}"`; obtain a narrowly scoped, short-lived token when needed |
 | Browser/Playwright | UI reproduction and previews | OPTIONAL; agent capability available, project package varies | `command -v playwright` and inspect the project package manifest |
-| Network | `research`, `framer`, `framer-code-components`, `here-now`, remote tracker flows | REQUIRED AT USE | Perform a harmless service-specific status request when authorized |
-| Framer account/project permission | `framer`, `framer-code-components` | ACCOUNT/PROJECT-SPECIFIC | Use the Framer CLI's authenticated project listing when authorized; sign in through Framer |
+| Network | `research`, remote tracker flows | REQUIRED AT USE | Perform a harmless service-specific status request when authorized |
 | GitHub/GitLab authentication | `setup-matt-pocock-skills`, `to-spec`, `to-tickets` remote tracker flows | ACCOUNT-SPECIFIC | `gh auth status` or `glab auth status`; use interactive CLI login |
 
 ## Project-specific requirements
@@ -42,7 +38,7 @@ These are not globally missing when absent from this dotfiles repository.
 | `docs/agents/issue-tracker.md` | `code-review`, `to-spec`, `to-tickets` | PROJECT-SPECIFIC | `test -f docs/agents/issue-tracker.md` | Run `setup-matt-pocock-skills` in that repo after review |
 | `docs/agents/triage-labels.md` | Tracker publication | PROJECT-SPECIFIC | `test -f docs/agents/triage-labels.md` | Same setup workflow |
 | `docs/agents/domain.md` | Planning vocabulary pointer | PROJECT-SPECIFIC | `test -f docs/agents/domain.md` | Same setup workflow |
-| `CONTEXT.md` | Domain vocabulary; optional for debugging/TDD | OPTIONAL/PROJECT-SPECIFIC | `find . -name CONTEXT.md -print` | Create lazily when a term is resolved |
+| `GLOSSARY.md` | Domain vocabulary; optional for debugging/TDD | OPTIONAL/PROJECT-SPECIFIC | `find . -name GLOSSARY.md -print` | Create lazily when a term is resolved |
 | `docs/adr/` | Durable architectural decisions | OPTIONAL/PROJECT-SPECIFIC | `test -d docs/adr` | Create lazily for the first justified ADR |
 | Test/build command | TDD, bug diagnosis, prototype | PROJECT-SPECIFIC | Inspect `package.json`, Gradle/Maven files, Flutter config, and project docs | Install project dependencies using its documented manager |
 | Writable temporary directory | Harnesses/prototypes | SATISFIED for `/private/tmp` | `test -w /private/tmp` | Fix permissions or choose a project-approved temp path |

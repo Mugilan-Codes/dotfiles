@@ -48,7 +48,11 @@ third party, generated runtime, or application managed. Generated
 2. Validate each `SKILL.md` frontmatter name/description, folder name,
    supporting relative links, dependencies, executable modes, and absence of
    private/generated content.
-3. Reconcile ownership lists and explicit third-party allowlists without
+3. Follow `agents/README.md` for the selected maintenance operation.
+   Compare the complete package with `skills-manifest.json`, including its
+   hash, source revision, target clients and reviewed patch evidence. Use
+   `scripts/agent-skills check --source-only` to verify agreement.
+   Reconcile ownership lists and explicit third-party allowlists without
    overlapping local/fork names.
 4. Reconcile project-lock names, sources, and hashes only for approved
    third-party skills. Treat stale removal entries explicitly.

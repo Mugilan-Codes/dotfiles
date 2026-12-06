@@ -32,7 +32,7 @@ array after checking it is not already loaded. That remains a user decision.
    account databases, sessions, caches, MCP registrations and directory trust
    decisions local. Do not transfer current-employer identity to this Mac.
 3. Reinstall external plugins selectively from `../external-skills.json`.
-   Caveman CLI is observed at 1.3.1. Review `caveman setup` before running it:
+   Caveman CLI is observed at 5.1.0. Review `caveman setup` before running it:
    setup can install companion binaries and rewrite integrations. Its local
    proxy, Node adapter and selected agent must all exist before provider/hook
    routing is enabled. Do not copy ephemeral FNM multishell paths.

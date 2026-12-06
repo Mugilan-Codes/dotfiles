@@ -85,7 +85,7 @@ first and `post-install` afterward from `dotfiles/agents`, project scope only.
 Select approved names/agents, never global or all. Record the resolved CLI
 version and review/reconcile changed packages and stale lock entries. Do not
 use `skills update --help` on live source; it previously performed an update.
-Never overwrite local forks or strip the here-now safety patch on update.
+Preserve intentional fork changes and the local patches recorded in the manifest.
 
 Restore plugin-owned skills through the owning installer recorded in
 `external-skills.json`; do not vendor caches. New unmanaged skills remain

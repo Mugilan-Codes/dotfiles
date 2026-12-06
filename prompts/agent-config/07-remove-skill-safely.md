@@ -41,7 +41,8 @@ generated runtime, or application managed. Stop if it is generated
 
 ## Workflow
 
-1. Identify ownership, dependants, documentation references, allowlists, lock
+1. Inspect the complete source directory, including ignored files and empty
+   subdirectories that a clean Git clone omits. Identify ownership, dependants, documentation references, allowlists, lock
    records, licences shared with other skills, static Claude link, Codex-only
    classification, and runtime observation.
 2. If any dependency remains, stop for a user decision rather than breaking
@@ -51,7 +52,7 @@ generated runtime, or application managed. Stop if it is generated
    private/generated runtime content.
 4. Remove only `agents/.agents/skills/<SKILL_NAME>` and its tracked
    `agents/.claude/skills/<SKILL_NAME>` link when applicable.
-5. Remove the exact name from its ownership/allowlist/Codex-only configuration
+5. Remove its exact manifest entry and the name from its ownership/allowlist/Codex-only configuration
    and registry/provenance/docs. Retain shared licence files still required by
    other skills.
 6. For a vendored skill, explicitly reconcile its `skills-lock.json` record.
