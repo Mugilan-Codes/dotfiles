@@ -150,8 +150,8 @@ Cowork settings are not reconstructed by these local files.
 
 An arbitrary external install command does **not** capture a skill in dotfiles.
 Use explicit reviewed import or its recorded plugin owner. The remaining
-choices are legacy-work status, provenance/ownership of the six workflow
-skills, optional applications, project runtime versions and whether OpenCode
+choices are legacy-work status, optional applications, project runtime
+versions and whether OpenCode
 should additionally load shared preferences beside its native Caveman rules.
 
 ## Validation and limits
@@ -201,7 +201,7 @@ created; real deployment will print its restore-record path.
    printed restore journal. Enable any recovered provider/hook only after
    its dependencies and intended account are separately verified.
 4. Resolve DF-01 without substituting another identity. Review the six skills'
-   ownership before adopting any. Keep historical work repositories intact.
+   recovery notes before restoring any. Keep historical work repositories intact.
 5. Separately authorize staging/commit/push after review. **Local uncommitted
    or unpushed changes are not disaster-recovery protection.**
 
