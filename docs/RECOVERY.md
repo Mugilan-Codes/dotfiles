@@ -24,7 +24,7 @@ agent provider configuration or application inventory to an employer machine.
    ```
 
 3. If Homebrew is missing, install it using the official instructions at
-   https://brew.sh. The installer deliberately pauses for this privileged
+   <https://brew.sh>. The installer deliberately pauses for this privileged
    bootstrap/OS step rather than piping a remote script into your shell.
    Resume with the same command; no configured aliases or Node/Python are
    needed to reach this prerequisite message.
@@ -111,26 +111,26 @@ package boundaries. No clean-macOS reinstall is claimed.
 
 ## Manual toolchain and application setup
 
-| Owner | Restore deliberately |
-| --- | --- |
-| FNM | Required formula; after install, run `eval "$(fnm env)"`, `fnm install --lts`, `fnm default lts-latest`; projects should carry `.node-version`/`.nvmrc`. Existing installed Node 24.20.0 is an observation, not a new global pin. Choose project-required Node versions before global CLI installation. |
-| pnpm/Yarn/Bun | Choose the project's package manager/version; don't install a competing global manager just to match every historical receipt. Optional Brewfile lists previous choices. |
-| Python | Homebrew provides the `python3` used by recovery. Use a project-required interpreter and a virtual environment for project dependencies. Keep any optional versioned formula only where needed. |
-| SDKMAN / Java | SDKMAN is not supplied by Stow/Homebrew core setup. Follow https://sdkman.io/install, review its shell edits, then install a project-required JDK and choose `sdk default java VERSION`. SDKMAN init remains conditional. No old Java identity/config copied. |
-| FVM / Flutter | Optional core formula `brew install fvm`, then `fvm install VERSION` and `fvm global VERSION` if a global default is wanted. Prefer project `.fvmrc`. Flutter SDKs and fallback `~/flutter` are not backed up by dotfiles. Existing SSH Flutter URL may require GitHub credentials; choose HTTPS explicitly if cloning without SSH. |
-| Android | Install Android Studio/SDK tools separately; accept licenses and download required SDKs. Shell uses `~/Library/Android/sdk` and current `cmdline-tools/10.0/bin` when present. Match that version or review the PATH before changing it. `adb` is already owned by SDK platform-tools on this Mac; the optional cask is not required. |
-| Editor / terminals | VS Code CLI `code` must be installed separately (default editor uses `code --wait`). Select desired terminal/editor apps. Terminal profiles, fonts, extensions and licenses may require separate restoration. |
-| Docker / OrbStack | Optional application and service; open/initialize it, then choose the Docker context deliberately. No daemon started by install.sh. |
-| neatCLI / completions | Optional `fognil/tap/neatcli`; review/install separately, then `neatcomp`. Tabtab/Bun/Dart/Mole completion hooks remain conditional. |
-| AI agents / Caveman / REA | See `agents/portable/README.md` and `agents/external-skills.json`. Node, agent installation and authentication precede integrations. No proxy/hook is enabled by installation. |
-| SSH/Git identity | Provision personal credentials privately, check ownership/modes and deliberate account routing. Do not restore the missing legacy-work key from a personal/current-employer key. See below. |
+| Owner                     | Restore deliberately                                                                                                                                                                                                                                                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FNM                       | Required formula; after install, run `eval "$(fnm env)"`, `fnm install --lts`, `fnm default lts-latest`; projects should carry `.node-version`/`.nvmrc`. Existing installed Node 24.20.0 is an observation, not a new global pin. Choose project-required Node versions before global CLI installation.                               |
+| pnpm/Yarn/Bun             | Choose the project's package manager/version; don't install a competing global manager just to match every historical receipt. Optional Brewfile lists previous choices.                                                                                                                                                              |
+| Python                    | Homebrew provides the `python3` used by recovery. Use a project-required interpreter and a virtual environment for project dependencies. Keep any optional versioned formula only where needed.                                                                                                                                       |
+| SDKMAN / Java             | SDKMAN is not supplied by Stow/Homebrew core setup. Follow <https://sdkman.io/install>, review its shell edits, then install a project-required JDK and choose `sdk default java VERSION`. SDKMAN init remains conditional. No old Java identity/config copied.                                                                       |
+| FVM / Flutter             | Optional core formula `brew install fvm`, then `fvm install VERSION` and `fvm global VERSION` if a global default is wanted. Prefer project `.fvmrc`. Flutter SDKs and fallback `~/flutter` are not backed up by dotfiles. Existing SSH Flutter URL may require GitHub credentials; choose HTTPS explicitly if cloning without SSH.   |
+| Android                   | Install Android Studio/SDK tools separately; accept licenses and download required SDKs. Shell uses `~/Library/Android/sdk` and current `cmdline-tools/10.0/bin` when present. Match that version or review the PATH before changing it. `adb` is already owned by SDK platform-tools on this Mac; the optional cask is not required. |
+| Editor / terminals        | VS Code CLI `code` must be installed separately (default editor uses `code --wait`). Select desired terminal/editor apps. Terminal profiles, fonts, extensions and licenses may require separate restoration.                                                                                                                         |
+| Docker / OrbStack         | Optional application and service; open/initialize it, then choose the Docker context deliberately. No daemon started by install.sh.                                                                                                                                                                                                   |
+| neatCLI / completions     | Optional `fognil/tap/neatcli`; review/install separately, then `neatcomp`. Tabtab/Bun/Dart/Mole completion hooks remain conditional.                                                                                                                                                                                                  |
+| AI agents / Caveman / REA | See `agents/portable/README.md` and `agents/external-skills.json`. Node, agent installation and authentication precede integrations. No proxy/hook is enabled by installation.                                                                                                                                                        |
+| SSH/Git identity          | Provision personal credentials privately, check ownership/modes and deliberate account routing. Do not restore the missing legacy-work key from a personal/current-employer key. See below.                                                                                                                                           |
 
 `Brewfile.core` owns direct shell/recovery dependencies including Starship,
 ripgrep and Python. The large `Brewfile` is optional application inventory, not
 a mandatory restoration command. It retains ambiguous optional apps
 (android-platform-tools, boring-notch, hiddenbar) for review; none was installed
 or removed. FVM and LocalSend now use official core formula/cask names:
-https://formulae.brew.sh/formula/fvm and https://formulae.brew.sh/cask/localsend.
+<https://formulae.brew.sh/formula/fvm> and <https://formulae.brew.sh/cask/localsend>.
 No package metadata update or upgrade was run. Historical standalone Starship
 can coexist until you separately review its removal; installation prefers
 Homebrew's PATH. Homebrew may install dependency versions required by a missing
